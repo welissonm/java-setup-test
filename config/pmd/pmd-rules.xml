@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Backend Rules"
+  xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.net/ruleset_2_0_0.xsd">
+
+  <description>
+    Regras de design e qualidade para aplicações Spring Boot  
+  </description>
+
+  <!-- Design -->
+  <rule ref="category/java/design.xml">
+    <exclude name="UseUtilityClass" />
+  </rule>
+  <rule ref="category/java/design.xml/LoosePackageCoupling">
+    <properties>
+      <property name="packages" value="br.com.rndevelopers" />
+    </properties>
+  </rule>
+
+  <!-- Clean Code -->
+  <rule ref="category/java/bestpractices.xml" />
+
+  <!-- Complexidade -->
+  <rule ref="category/java/codestyle.xml" />
+
+  <rule ref="category/java/errorprone.xml" />
+  <rule ref="category/java/errorprone.xml/EmptyCatchBlock"
+    message="Must handle exceptions">
+    <priority>2</priority>
+  </rule>
+
+  <!-- Evita overlap com SpotBugs -->
+  <exclude-pattern>.*/entity/.*</exclude-pattern>
+
+</ruleset>

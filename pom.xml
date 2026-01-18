@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.0.1</version>
+		<relativePath /> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>br.com.rndevelopers</groupId>
+	<artifactId>java-setup-test</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>java-setup-test</name>
+	<description>Java Configuration Testing for Spring Boot Development</description>
+	<url />
+	<licenses>
+		<license />
+	</licenses>
+	<developers>
+		<developer />
+	</developers>
+	<scm>
+		<connection />
+		<developerConnection />
+		<tag />
+		<url />
+	</scm>
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+
+		<!-- dev tools-->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+
+
+		<!-- Fim de dev tools-->
+
+		<!-- testes-->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<!-- fim de testes -->
+	</dependencies>
+
+	<build>
+		<pluginManagement>
+			<plugins>
+				<!-- checkstyle-->
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-checkstyle-plugin</artifactId>
+					<version>3.6.0</version>
+
+					<dependencies>
+						<dependency>
+							<groupId>com.puppycrawl.tools</groupId>
+							<artifactId>checkstyle</artifactId>
+							<version>10.26.1</version>
+						</dependency>
+					</dependencies>
+					<configuration>
+						<configLocation>config/checkstyle/google_checks.xml</configLocation>
+						<suppressionsLocation>config/checkstyle/suppressions.xml</suppressionsLocation>
+						<suppressionsFileExpression>config/checkstyle/suppressions.xml</suppressionsFileExpression>
+						<encoding>UTF-8</encoding>
+						<outputFile>${project.build.directory}/checkstyle-result.xml</outputFile>
+						<outputFileFormat>xml</outputFileFormat>
+						<consoleOutput>true</consoleOutput>
+						<failsOnError>true</failsOnError>
+						<logViolationsToConsole>true</logViolationsToConsole>
+					</configuration>
+
+					<executions>
+						<execution>
+							<?m2e execute onConfiguration?>
+							<id>checkstyle</id>
+							<phase>validate</phase>
+							<goals>
+								<goal>check</goal>
+							</goals>
+						</execution>
+					</executions>
+				</plugin>
+				<!-- fim check style-->
+			</plugins>
+		</pluginManagement>
+
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+
+			<!-- Checking bug's-->
+			<plugin>
+				<groupId>com.github.spotbugs</groupId>
+				<artifactId>spotbugs-maven-plugin</artifactId>
+				<version>4.9.8.0</version>
+
+				<configuration>
+					<!-- <includeFilterFile>spotbugs-security-include.xml</includeFilterFile>
+					<excludeFilterFile>spotbugs-security-exclude.xml</excludeFilterFile> -->
+					<plugins>
+						<plugin>
+							<groupId>com.h3xstream.findsecbugs</groupId>
+							<artifactId>findsecbugs-plugin</artifactId>
+							<version>1.12.0</version>
+						</plugin>
+					</plugins>
+				</configuration>
+				<dependencies>
+					<!-- overwrite dependency on spotbugs if you want to specify the version of spotbugs -->
+					<dependency>
+						<groupId>com.github.spotbugs</groupId>
+						<artifactId>spotbugs</artifactId>
+						<version>4.9.8</version>
+					</dependency>
+				</dependencies>
+				<executions>
+					<execution>
+						<id>spotbugs-check</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>check</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<!-- END Checking bug's-->
+
+			<!-- Code styling and formatting-->
+			<plugin>
+				<groupId>com.diffplug.spotless</groupId>
+				<artifactId>spotless-maven-plugin</artifactId>
+				<version>3.1.0</version>
+				<configuration>
+					<java>
+						<!-- These are the defaults, you can override if you want -->
+						<includes>
+							<include>src/main/java/**/*.java</include>
+							<include>src/test/java/**/*.java</include>
+						</includes>
+
+						<googleJavaFormat>
+							<version>1.23.0</version>                      <!-- optional, 1.8 is the minimum supported version for Java
+							11 -->
+							<style>GOOGLE</style>
+							<reflowLongStrings>true</reflowLongStrings> <!-- optional -->
+							<formatJavadoc>false</formatJavadoc>        <!-- optional -->
+						</googleJavaFormat>
+
+						<removeUnusedImports /> <!-- self-explanatory -->
+						<forbidWildcardImports /> <!-- yell if any import ends with '*' -->
+						<formatAnnotations />  <!-- fixes formatting of type annotations, see below -->
+					</java>
+				</configuration>
+				<executions>
+					<execution>
+						<id>spotless-check</id>
+						<phase>validate</phase>
+						<goals>
+							<goal>check</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-checkstyle-plugin</artifactId>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-pmd-plugin</artifactId>
+				<version>3.28.0</version>
+				<configuration>
+					<targetJdk>${java.version}</targetJdk>
+
+					<!-- Arquivo de regras customizadas -->
+					<rulesets>
+						<ruleset>${project.basedir}/config/pmd/pmd-rules.xml</ruleset>
+					</rulesets>
+
+					<!-- Falha o build apenas para violações relevantes -->
+					<failOnViolation>true</failOnViolation>
+					<failurePriority>3</failurePriority>
+
+					<!-- Não analisar código gerado -->
+					<excludeRoots>
+						<excludeRoot>target/generated-sources</excludeRoot>
+					</excludeRoots>
+
+					<printFailingErrors>true</printFailingErrors>
+				</configuration>
+				<executions>
+					<execution>
+						<id>pmd-check</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>check</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
+			<!-- End Code styling and formatting-->
+
+			<!-- JXR (Source XRef para relatórios do PMD) -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jxr-plugin</artifactId>
+				<version>3.3.2</version>
+			</plugin>
+
+		</plugins>
+	</build>
+
+</project>
